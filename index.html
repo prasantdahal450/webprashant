@@ -302,7 +302,7 @@
 
     <section class="reveal contact-section">
       <h3 id="contact-heading" data-content-key="contactHeading">Send Dahal a message</h3>
-      <form action="https://formspree.io/f/mgogwvwb" method="POST">
+      <form id="contact-form">
         <input type="text" name="name" placeholder="Your Name" data-content-placeholder="contactNamePlaceholder" required="">
         <input type="email" name="_replyto" placeholder="Your Email" data-content-placeholder="contactEmailPlaceholder" required="">
         <textarea name="message" rows="4" placeholder="Your Message" data-content-placeholder="contactMessagePlaceholder" required=""></textarea>
@@ -493,5 +493,16 @@
 
 
   <script src="/content-loader.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = this.querySelector('[name="name"]').value.trim();
+      var email = this.querySelector('[name="_replyto"]').value.trim();
+      var message = this.querySelector('[name="message"]').value.trim();
+      var subject = 'Message for Dahal from ' + name;
+      var body = message + '\n\n— ' + name + ' (' + email + ')';
+      window.location.href = 'mailto:pc.prasantdahal450@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  </script>
 </body>
 </html>
