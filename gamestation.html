@@ -341,6 +341,7 @@
       <div class="challenge-card">
         <p class="challenge-intro" data-content-key="challengeIntro">Think you can beat Dahal? Pick your game, drop your details, and send the challenge. Dahal will reply to your email to set up the match.</p>
         <form class="challenge-form" id="challengeForm" novalidate>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <fieldset>
             <legend>Choose your game</legend>
             <div class="game-options">
@@ -530,19 +531,20 @@
         var error = validateChallenge(data);
         if (error) { errorBox.textContent = error; return; }
         errorBox.textContent = 'Sending your challenge…';
-        fetch('https://formspree.io/f/mgogwvwb', {
+        fetch('/api/send', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
+            type: 'challenge',
             name: data.name,
             email: data.email,
-            _replyto: data.email,
-            _subject: 'Challenge Dahal: ' + data.game,
-            _template: 'table',
-            message: buildInvitation(data)
+            game: data.game,
+            platform: data.platform,
+            handle: data.handle,
+            website: form.querySelector('[name="website"]').value
           })
         }).then(function (r) { return r.json(); }).then(function (res) {
-          if (res && (res.ok === true || res.success === 'true' || res.success === true)) {
+          if (res && res.ok === true) {
             errorBox.textContent = '✅ Challenge sent! Dahal will reply to your email.';
             form.reset(); updatePreview();
           } else {
