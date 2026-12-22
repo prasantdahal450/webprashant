@@ -383,10 +383,10 @@
           <p class="challenge-error" id="challengeError" role="alert"></p>
 
           <div class="challenge-actions">
-            <button type="submit" class="challenge-submit" data-content-key="challengeButton">📩 Send challenge via mail</button>
+            <button type="submit" class="challenge-submit" data-content-key="challengeButton">📩 Send challenge</button>
             <button type="button" class="pill-btn" id="challengeCopy">📋 Copy invitation</button>
           </div>
-          <p class="challenge-note">Tapping send opens your mail app with the invitation ready to go — just press send there. No mail app? Use “Copy invitation” and paste it anywhere.</p>
+          <p class="challenge-note">Tapping send sends straight to Dahal with the invitation ready to go — just press send there. No mail app? Use “Copy invitation” and paste it anywhere.</p>
         </form>
       </div>
     </section>
@@ -529,8 +529,28 @@
         var data = readData();
         var error = validateChallenge(data);
         if (error) { errorBox.textContent = error; return; }
-        errorBox.textContent = '';
-        window.location.href = buildMailto(data, destination());
+        errorBox.textContent = 'Sending your challenge…';
+        fetch('https://formsubmit.co/ajax/' + destination(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            name: data.name,
+            email: data.email,
+            _replyto: data.email,
+            _subject: 'Challenge Dahal: ' + data.game,
+            _template: 'table',
+            message: buildInvitation(data)
+          })
+        }).then(function (r) { return r.json(); }).then(function (res) {
+          if (res && (res.success === 'true' || res.success === true)) {
+            errorBox.textContent = '✅ Challenge sent! Dahal will reply to your email.';
+            form.reset(); updatePreview();
+          } else {
+            throw new Error('send failed');
+          }
+        }).catch(function () {
+          errorBox.innerHTML = 'Direct sending failed — <a href="' + buildMailto(data, destination()) + '">tap here to send it from your mail app instead</a>.';
+        });
       });
 
       copyBtn.addEventListener('click', function () {

@@ -501,7 +501,21 @@
       var message = this.querySelector('[name="message"]').value.trim();
       var subject = 'Message for Dahal from ' + name;
       var body = message + '\n\n— ' + name + ' (' + email + ')';
-      window.location.href = 'mailto:pc.prasantdahal450@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var btn = this.querySelector('.submit-btn');
+      var original = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch('https://formsubmit.co/ajax/pc.prasantdahal450@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name: name, email: email, _replyto: email, _subject: subject, _template: 'table', message: body })
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (res && (res.success === 'true' || res.success === true)) {
+          btn.textContent = '✅ Message sent!';
+        } else { throw new Error('send failed'); }
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = original;
+        window.location.href = 'mailto:pc.prasantdahal450@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      });
     });
   </script>
 </body>
