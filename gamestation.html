@@ -530,7 +530,7 @@
         var error = validateChallenge(data);
         if (error) { errorBox.textContent = error; return; }
         errorBox.textContent = 'Sending your challenge…';
-        fetch('https://formsubmit.co/ajax/' + destination(), {
+        fetch('https://formspree.io/f/mgogwvwb', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
@@ -542,7 +542,7 @@
             message: buildInvitation(data)
           })
         }).then(function (r) { return r.json(); }).then(function (res) {
-          if (res && (res.success === 'true' || res.success === true)) {
+          if (res && (res.ok === true || res.success === 'true' || res.success === true)) {
             errorBox.textContent = '✅ Challenge sent! Dahal will reply to your email.';
             form.reset(); updatePreview();
           } else {

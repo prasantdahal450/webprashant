@@ -504,12 +504,12 @@
       var btn = this.querySelector('.submit-btn');
       var original = btn.textContent;
       btn.disabled = true; btn.textContent = 'Sending…';
-      fetch('https://formsubmit.co/ajax/pc.prasantdahal450@gmail.com', {
+      fetch('https://formspree.io/f/mgogwvwb', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ name: name, email: email, _replyto: email, _subject: subject, _template: 'table', message: body })
       }).then(function (r) { return r.json(); }).then(function (res) {
-        if (res && (res.success === 'true' || res.success === true)) {
+        if (res && (res.ok === true || res.success === 'true' || res.success === true)) {
           btn.textContent = '✅ Message sent!';
         } else { throw new Error('send failed'); }
       }).catch(function () {
