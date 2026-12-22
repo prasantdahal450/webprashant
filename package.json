@@ -1,0 +1,9 @@
+{
+    "description": "Prashant Dahal's portfolio site with a GitHub-save admin panel (Vercel static + serverless functions, no dependencies).",
+    "engines": {
+        "node": ">=18"
+    },
+    "name": "dahal-portfolio",
+    "private": true,
+    "version": "1.0.0"
+}

@@ -85,17 +85,6 @@
     100% { transform: translate(50px, 40px) scale(1.15); }
   }
 
-  /* --- BLACK HOLE CANVAS --- */
-  #blackHoleCanvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 10;
-    pointer-events: none; /* Hits handled by window listener */
-  }
-
   /* --- LAYOUT --- */
   .container {
     max-width: 760px;
@@ -114,6 +103,8 @@
     margin-bottom: 40px;
     opacity: 0;
     animation: fadeSlideDown 0.8s ease forwards;
+    flex-wrap: wrap;
+    gap: 1.5rem;
   }
 
   @keyframes fadeSlideDown {
@@ -161,8 +152,45 @@
     border-color: var(--accent);
   }
 
-  .toggle-btn {
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
     background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 6px var(--shadow);
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .nav-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px var(--shadow);
+  }
+  .nav-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .toggle-btn {
+    background: var(--bg-alt);
     border: 1px solid var(--border);
     color: var(--text);
     padding: 8px 16px;
@@ -177,11 +205,8 @@
     white-space: nowrap;
   }
   .toggle-btn:hover {
-    background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
     transform: translateY(-2px);
-    box-shadow: 0 6px 14px var(--shadow);
   }
 
   section {
@@ -291,50 +316,6 @@
     transform: translateY(-3px) scale(1.05);
   }
 
-  /* --- PORTAL UI --- */
-  .portal-wrapper {
-    position: fixed;
-    z-index: 15;
-    pointer-events: none;
-    transform: translate(-50%, -100%);
-    margin-top: -25px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .click-here { 
-    background: #fffbe6; 
-    color: #856404; 
-    padding: 4px 10px; 
-    font-size: 0.8rem; 
-    transform: rotate(-3deg); 
-    border: 1px solid #ffeeba; 
-    font-weight: 700; 
-    margin-bottom: 5px; 
-    box-shadow: 2px 2px 5px rgba(0,0,0,0.1); 
-    border-radius: 4px;
-  }
-  .curved-arrow { 
-    width: 40px; 
-    height: 40px; 
-    fill: none; 
-    stroke: var(--text); 
-    stroke-width: 3; 
-    stroke-linecap: round; 
-  }
-
-  #warpOverlay { 
-    position: fixed; 
-    top: 0; 
-    left: 0; 
-    width: 100vw; 
-    height: 100vh; 
-    background: transparent; 
-    z-index: 9999; 
-    pointer-events: none; 
-    transition: background 0.8s ease; 
-  }
-
   footer {
     text-align: center;
     color: var(--muted);
@@ -349,8 +330,9 @@
     h1 { font-size: 1.9rem; }
   }
 </style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
-<body>
+<body data-page="portfolio">
   <!-- Particle background container -->
   <div id="particles-js"></div>
 
@@ -360,101 +342,92 @@
     <div class="blob blob-2" id="blob2"></div>
   </div>
 
-  <!-- Black Hole Canvas & Overlay -->
-  <canvas id="blackHoleCanvas"></canvas>
-  <div id="warpOverlay"></div>
-
-  <!-- Draggable Portal Annotation -->
-  <div class="portal-wrapper" id="portalAnnotation">
-    <span class="click-here">click here</span>
-    <svg class="curved-arrow" viewBox="0 0 50 50">
-      <path d="M25,5 L25,40 M15,30 L25,40 L35,30" />
-    </svg>
-  </div>
-
   <div class="container">
     <header>
       <div>
-        <h1 id="port-title">Prashant Dahal</h1>
-        <div class="role-line" id="port-role">BSc CSIT Student &middot; Web Developer</div>
+        <h1 id="port-title" data-content-key="name">Prashant Dahal</h1>
+        <div class="role-line" id="port-role" data-content-key="role">BSc CSIT Student · Web Developer</div>
         <div class="contact-line" id="port-contact">
-          Itahari, Sunsari, Nepal &nbsp;|&nbsp; 9742833770 &nbsp;|&nbsp;
-          <a id="port-email-link" href="mailto:prasantdahal450@gmail.com">prasantdahal450@gmail.com</a>
+          <span data-content-key="location">Itahari, Sunsari, Nepal</span> &nbsp;|&nbsp; <span data-content-key="phone">9742833770</span> &nbsp;|&nbsp;
+          <a id="port-email-link" href="mailto:prasantdahal450@gmail.com" data-content-email="email">prasantdahal450@gmail.com</a>
         </div>
       </div>
-      <button class="toggle-btn" id="themeToggle">🌙 Dark Mode</button>
+      <div class="header-actions">
+        <a href="index.html" class="nav-btn" data-content-key="navHome">🏠 Home</a>
+        <a href="portfolio.html" class="nav-btn active" data-content-key="navPortfolio">💼 Portfolio</a>
+        <a href="gamestation.html" class="nav-btn" data-content-key="navGame">🎮 Game</a>
+        <button class="toggle-btn" id="themeToggle">🌙 Dark Mode</button>
+      </div>
     </header>
 
     <section>
-      <h2 id="title-career">Career Objective</h2>
-      <p id="port-objective">Motivated BSc CSIT undergraduate with a strong foundation in programming and web technologies, seeking to build practical skills through freelance and academic projects. Aiming to pursue an MSc in Computer Science, Information and Technology, with a long-term goal of contributing to innovative software solutions.</p>
+      <h2 id="title-career" data-content-key="careerTitle">Career Objective</h2>
+      <p id="port-objective" data-content-key="objective">Motivated BSc CSIT undergraduate with a strong foundation in programming and web technologies, seeking to build practical skills through freelance and academic projects. Aiming to pursue an MSc in Computer Science, Information and Technology, with a long-term goal of contributing to innovative software solutions.</p>
     </section>
 
     <section>
-      <h2 id="title-edu">Education</h2>
+      <h2 id="title-edu" data-content-key="educationTitle">Education</h2>
       <div class="entry">
-        <div class="entry-title" id="edu-1-title">BSc Computer Science and Information Technology (CSIT)</div>
-        <div class="entry-meta" id="edu-1-meta">Sushma Godawari College, Itahari, Sunsari (Tribhuvan University) | 2024 – Present</div>
+        <div class="entry-title" id="edu-1-title" data-content-key="edu1Title">BSc Computer Science and Information Technology (CSIT)</div>
+        <div class="entry-meta" id="edu-1-meta" data-content-key="edu1Meta">Sushma Godawari College, Itahari, Sunsari (Tribhuvan University) | 2024 – Present</div>
       </div>
       <div class="entry">
-        <div class="entry-title" id="edu-2-title">Higher Secondary Education (10+2), Science</div>
-        <div class="entry-meta" id="edu-2-meta">Sukuna Secondary School, Morang | 2024 | Grade: B+</div>
+        <div class="entry-title" id="edu-2-title" data-content-key="edu2Title">Higher Secondary Education (10+2), Science</div>
+        <div class="entry-meta" id="edu-2-meta" data-content-key="edu2Meta">Sukuna Secondary School, Morang | 2024 | Grade: B+</div>
       </div>
       <div class="entry">
-        <div class="entry-title" id="edu-3-title">Secondary Education (SEE)</div>
-        <div class="entry-meta" id="edu-3-meta">Mahendra Secondary School, Sankhuwasabha | 2022/23 | Grade: B+</div>
+        <div class="entry-title" id="edu-3-title" data-content-key="edu3Title">Secondary Education (SEE)</div>
+        <div class="entry-meta" id="edu-3-meta" data-content-key="edu3Meta">Mahendra Secondary School, Sankhuwasabha | 2022/23 | Grade: B+</div>
       </div>
     </section>
 
     <section>
-      <h2 id="title-skills">Skills</h2>
+      <h2 id="title-skills" data-content-key="skillsTitle">Skills</h2>
       <div class="skill-group">
-        <div class="skill-group-label" id="skill-g1-label">Programming</div>
-        <div class="tag-row"><span class="tag" id="skill-t1">C Programming</span></div>
+        <div class="skill-group-label" id="skill-g1-label" data-content-key="skillGroup1Label">Programming</div>
+        <div class="tag-row"><span class="tag" id="skill-t1" data-content-key="skill1">C Programming</span></div>
       </div>
       <div class="skill-group">
-        <div class="skill-group-label" id="skill-g2-label">Web Development</div>
+        <div class="skill-group-label" id="skill-g2-label" data-content-key="skillGroup2Label">Web Development</div>
         <div class="tag-row">
-          <span class="tag" id="skill-t2">HTML</span>
-          <span class="tag" id="skill-t3">CSS</span>
+          <span class="tag" id="skill-t2" data-content-key="skill2">HTML</span>
+          <span class="tag" id="skill-t3" data-content-key="skill3">CSS</span>
         </div>
       </div>
       <div class="skill-group">
-        <div class="skill-group-label" id="skill-g3-label">Soft Skills</div>
+        <div class="skill-group-label" id="skill-g3-label" data-content-key="skillGroup3Label">Soft Skills</div>
         <div class="tag-row">
-          <span class="tag" id="skill-t4">Adaptability</span>
-          <span class="tag" id="skill-t5">Teamwork</span>
+          <span class="tag" id="skill-t4" data-content-key="skill4">Adaptability</span>
+          <span class="tag" id="skill-t5" data-content-key="skill5">Teamwork</span>
         </div>
       </div>
     </section>
 
     <section>
-      <h2 id="title-projects">Projects</h2>
+      <h2 id="title-projects" data-content-key="projectsTitle">Projects</h2>
       <div class="entry">
-        <div class="entry-title" id="proj-1-title">Personal Portfolio Website</div>
-        <div class="entry-meta" id="proj-1-meta">2025</div>
+        <div class="entry-title" id="proj-1-title" data-content-key="project1Title">Personal Portfolio Website</div>
+        <div class="entry-meta" id="proj-1-meta" data-content-key="project1Meta">2025</div>
         <ul>
-          <li id="proj-1-li1">Designed and developed a single-page personal portfolio using HTML, CSS, and JavaScript.</li>
-          <li id="proj-1-li2">Implemented scroll-reveal animations and a validated contact form.</li>
+          <li id="proj-1-li1" data-content-key="project1Point1">Designed and developed a single-page personal portfolio using HTML, CSS, and JavaScript.</li>
+          <li id="proj-1-li2" data-content-key="project1Point2">Implemented scroll-reveal animations and a validated contact form.</li>
         </ul>
       </div>
     </section>
 
     <section>
-      <h2 id="title-interests">Interests</h2>
+      <h2 id="title-interests" data-content-key="interestsTitle">Interests</h2>
       <div class="tag-row">
-        <span class="tag" id="interest-t1">Technology</span>
-        <span class="tag" id="interest-t2">Freelancing</span>
+        <span class="tag" id="interest-t1" data-content-key="interest1">Technology</span>
+        <span class="tag" id="interest-t2" data-content-key="interest2">Freelancing</span>
       </div>
     </section>
 
     <div style="text-align: right; margin-top: 60px; color: var(--muted); font-style: italic;" id="port-back-text">
-      back to Dahal's universe
+      <a href="index.html" style="color: inherit; text-decoration: none;" data-content-key="backText">← back to Dahal's universe</a>
     </div>
 
-    <footer id="port-footer">
-      &copy; 2025 Prashant Dahal
-    </footer>
+    <footer id="port-footer" data-content-key="footer">© 2025 Prashant Dahal</footer>
   </div>
 
   <!-- Particle.js library -->
@@ -522,192 +495,9 @@
       if (blobs[0]) blobs[0].style.transform = `translate(${moveX}px, ${moveY}px)`;
       if (blobs[1]) blobs[1].style.transform = `translate(${-moveX}px, ${-moveY}px)`;
     });
-
-    /* --- 5. HIGH-DENSITY DRAGGABLE BLACK HOLE PORTAL --- */
-    const canvas = document.getElementById('blackHoleCanvas');
-    const annotation = document.getElementById('portalAnnotation');
-    const ctx = canvas.getContext('2d');
-    const overlay = document.getElementById('warpOverlay');
-    
-    let width, height, centerX, centerY;
-    let bhParticles = [];
-    let isWarping = false;
-    let rotation = 0;
-    
-    let isDragging = false;
-    let dragStartX, dragStartY, clickStartX, clickStartY;
-
-    function initCanvas() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width; 
-      canvas.height = height;
-      if (!centerX) { 
-        centerX = width * 0.85; 
-        centerY = height * 0.80; 
-      }
-    }
-
-    class BHParticle {
-      constructor() { this.reset(); }
-      reset() {
-        this.angle = Math.random() * Math.PI * 2;
-        this.radius = Math.random() * 250 + 80;
-        this.speed = 0.01 + Math.random() * 0.03;
-        this.size = Math.random() * 3 + 1;
-        this.color = Math.random() > 0.5 ? '#ffaa33' : '#ff5500';
-      }
-      update() {
-        if (!isWarping) {
-          this.angle += this.speed;
-          this.radius -= 0.8;
-          if (this.radius < 52) this.reset();
-        } else {
-          this.speed *= 1.1; 
-          this.radius += this.speed * 20;
-        }
-      }
-      draw() {
-        const x = centerX + Math.cos(this.angle) * this.radius * 1.5;
-        const y = centerY + Math.sin(this.angle) * this.radius * 0.6;
-        const opacity = isWarping ? 1 : Math.min(1, (this.radius - 50) / 60);
-        
-        ctx.beginPath();
-        if (isWarping) {
-          const xPrev = centerX + Math.cos(this.angle) * (this.radius - this.speed * 12) * 1.5;
-          const yPrev = centerY + Math.sin(this.angle) * (this.radius - this.speed * 12) * 0.6;
-          ctx.strokeStyle = this.color;
-          ctx.lineWidth = this.size; 
-          ctx.moveTo(xPrev, yPrev); 
-          ctx.lineTo(x, y); 
-          ctx.stroke();
-        } else {
-          ctx.arc(x, y, this.size, 0, Math.PI * 2); 
-          ctx.fillStyle = this.color;
-          ctx.globalAlpha = opacity;
-          ctx.fill();
-          ctx.globalAlpha = 1;
-        }
-      }
-    }
-
-    function animateBH() {
-      if (!isWarping) {
-        ctx.clearRect(0, 0, width, height);
-        annotation.style.left = centerX + 'px';
-        annotation.style.top = centerY + 'px';
-
-        rotation += 0.007;
-        ctx.save(); 
-        ctx.translate(centerX, centerY); 
-        ctx.rotate(rotation);
-        
-        // Accretion Ring Glow
-        ctx.beginPath(); 
-        ctx.ellipse(0, 0, 170, 70, 0, 0, Math.PI * 2);
-        ctx.shadowBlur = 60; 
-        ctx.shadowColor = "#ff8800";
-        ctx.strokeStyle = "rgba(255, 140, 0, 0.75)"; 
-        ctx.lineWidth = 8; 
-        ctx.stroke();
-        
-        ctx.beginPath(); 
-        ctx.ellipse(0, 0, 160, 60, 0, 0, Math.PI * 2);
-        ctx.shadowBlur = 20; 
-        ctx.strokeStyle = "rgba(255, 200, 0, 0.9)"; 
-        ctx.lineWidth = 3; 
-        ctx.stroke();
-        ctx.restore();
-
-        // Dark Event Horizon Void
-        const voidGrd = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, 60);
-        voidGrd.addColorStop(0, '#000'); 
-        voidGrd.addColorStop(0.85, '#050505');
-        voidGrd.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.beginPath(); 
-        ctx.arc(centerX, centerY, 60, 0, Math.PI * 2);
-        ctx.fillStyle = voidGrd; 
-        ctx.fill();
-      } else {
-        ctx.fillStyle = 'rgba(0,0,0,0.1)'; 
-        ctx.fillRect(0, 0, width, height);
-      }
-      bhParticles.forEach(p => { p.update(); p.draw(); });
-      requestAnimationFrame(animateBH);
-    }
-
-    /* Hit-Test Handling for Dragging and Clicking */
-    window.addEventListener('mousedown', (e) => {
-      const dist = Math.hypot(e.clientX - centerX, e.clientY - centerY);
-      if (dist < 180) {
-        isDragging = true;
-        dragStartX = e.clientX - centerX; 
-        dragStartY = e.clientY - centerY;
-        clickStartX = e.clientX; 
-        clickStartY = e.clientY;
-      }
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (isDragging && !isWarping) { 
-        centerX = e.clientX - dragStartX; 
-        centerY = e.clientY - dragStartY; 
-      }
-    });
-
-    window.addEventListener('mouseup', (e) => {
-      if (!isDragging) return;
-      isDragging = false;
-      const moveDist = Math.hypot(e.clientX - clickStartX, e.clientY - clickStartY);
-      
-      // If moved < 5px, it's a click: Trigger Warp to return to index.html
-      if (moveDist < 5 && !isWarping) {
-        isWarping = true;
-        centerX = width / 2; 
-        centerY = height / 2;
-        annotation.style.display = 'none';
-        setTimeout(() => { 
-          overlay.style.background = getComputedStyle(document.documentElement).getPropertyValue('--bg'); 
-        }, 800);
-        setTimeout(() => { 
-          window.location.href = "gamestation.html"; 
-        }, 1800);
-      }
-    });
-
-    initCanvas();
-    for (let i = 0; i < 300; i++) bhParticles.push(new BHParticle());
-    animateBH();
-    window.addEventListener('resize', initCanvas);
   </script>
 
-  <!-- Dynamic Content Loader Script -->
-  <script>
-    document.addEventListener('DOMContentLoaded', async () => {
-      try {
-        const res = await fetch('/api/data');
-        if (!res.ok) return;
-        const data = await res.json();
-        const pageData = data['portfolio'];
-        if (!pageData) return;
-        
-        for (const [id, value] of Object.entries(pageData)) {
-          const el = document.getElementById(id);
-          if (!el) continue;
-          if (el.tagName === 'IMG') {
-            el.src = value;
-          } else if (el.tagName === 'VIDEO') {
-            el.src = value;
-            el.load();
-          } else {
-            el.innerHTML = value;
-          }
-        }
-      } catch (e) {
-        console.error('Failed to load dynamic page content:', e);
-      }
-    });
-  </script>
 
+  <script src="/content-loader.js"></script>
 </body>
 </html>
