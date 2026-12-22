@@ -329,6 +329,16 @@
     header { flex-direction: column; gap: 16px; }
     h1 { font-size: 1.9rem; }
   }
+
+  /* --- SOCIAL LINKS --- */
+  .social-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 3rem 0 1rem; }
+  .social-btn {
+    background: var(--bg-alt); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 18px; border-radius: 100px; text-decoration: none;
+    font-weight: 600; font-size: 0.85rem; transition: 0.2s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .social-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); }
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -427,6 +437,12 @@
       <a href="index.html" style="color: inherit; text-decoration: none;" data-content-key="backText">← back to Dahal's universe</a>
     </div>
 
+
+    <nav class="social-row" aria-label="Prashant Dahal on social media">
+      <a class="social-btn" href="https://www.instagram.com/450.prashant_/" target="_blank" rel="noopener noreferrer" data-content-href="socialInstagram">📸 Instagram</a>
+      <a class="social-btn" href="https://x.com/prasantdahal05" target="_blank" rel="noopener noreferrer" data-content-href="socialX">𝕏 X</a>
+      <a class="social-btn" href="https://www.facebook.com/prashant.dahal450" target="_blank" rel="noopener noreferrer" data-content-href="socialFacebook">👍 Facebook</a>
+    </nav>
     <footer id="port-footer" data-content-key="footer">© 2025 Prashant Dahal</footer>
   </div>
 

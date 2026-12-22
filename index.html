@@ -255,6 +255,16 @@
   .tictactoe-cell:hover { background: var(--border); }
   .tictactoe-cell.x { color: var(--accent); }
   .tictactoe-cell.o { color: var(--accent2); }
+
+  /* --- SOCIAL LINKS --- */
+  .social-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 3rem 0 1rem; }
+  .social-btn {
+    background: var(--bg-alt); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 18px; border-radius: 100px; text-decoration: none;
+    font-weight: 600; font-size: 0.85rem; transition: 0.2s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .social-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); }
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -317,6 +327,12 @@
         <button id="resetTictactoe" class="submit-btn" data-content-key="gameRestart">Restart Game</button>
       </div>
     </section>
+
+    <nav class="social-row" aria-label="Prashant Dahal on social media">
+      <a class="social-btn" href="https://www.instagram.com/450.prashant_/" target="_blank" rel="noopener noreferrer" data-content-href="socialInstagram">📸 Instagram</a>
+      <a class="social-btn" href="https://x.com/prasantdahal05" target="_blank" rel="noopener noreferrer" data-content-href="socialX">𝕏 X</a>
+      <a class="social-btn" href="https://www.facebook.com/prashant.dahal450" target="_blank" rel="noopener noreferrer" data-content-href="socialFacebook">👍 Facebook</a>
+    </nav>
   </div>
 
   <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>

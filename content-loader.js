@@ -13,6 +13,7 @@
  *      data-content-img="key"          -> data-img attribute (GameStation pills)
  *      data-content-label="key"        -> data-label attribute (GameStation pills)
  *      data-content-email="key"        -> textContent + href="mailto:..."
+ *      data-content-href="key"         -> href attribute (http/https only)
  *  - Values are looked up in content.json under the page's section first,
  *    then under the shared "site" section.
  *  - If content.json fails to load, the text already in the HTML is kept
@@ -50,6 +51,9 @@
     applyAll('data-content-email', function (el, value) {
       el.textContent = value;
       el.setAttribute('href', 'mailto:' + value);
+    });
+    applyAll('data-content-href', function (el, value) {
+      if (/^https?:\/\//i.test(value)) el.setAttribute('href', value);
     });
     applyAll('data-content-src', function (el, value) {
       if (el.getAttribute('src') !== value) {
