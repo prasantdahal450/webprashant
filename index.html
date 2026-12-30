@@ -338,17 +338,23 @@
 
   <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
   <script>
-    /* --- AMBIENT BACKGROUND --- */
+    /* --- AMBIENT BACKGROUND (same mouse-hover particles as Portfolio & GameStation) --- */
     particlesJS("particles-js", {
       "particles": {
-        "number": { "value": 80 },
+        "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
         "color": { "value": "#888888" },
         "shape": { "type": "circle" },
         "opacity": { "value": 0.5 },
         "size": { "value": 3, "random": true },
         "line_linked": { "enable": true, "distance": 150, "color": "#888888", "opacity": 0.4 },
         "move": { "enable": true, "speed": 3 }
-      }
+      },
+      "interactivity": {
+        "detect_on": "window",
+        "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+        "modes": { "grab": { "distance": 200, "line_linked": { "opacity": 1 } }, "push": { "particles_nb": 4 } }
+      },
+      "retina_detect": true
     });
 
     const themeToggle = document.getElementById('themeToggle');
